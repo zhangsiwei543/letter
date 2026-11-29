@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#f9f0e6">
   <meta name="description" content="写给蔡锦涵的一封信。">
   <title>写给蔡锦涵的信</title>
+  <link rel="preload" href="heart-3d.png" as="image">
   <style>
     :root {
       color-scheme: light;
@@ -135,20 +136,47 @@
     }
     button:hover { background: #6e2230; }
     button:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
-    .letter { max-width: 34rem; animation: arrive .45s ease both; }
+    .letter {
+      --rose-size: clamp(27px, 7vw, 46px);
+      position: relative;
+      width: min(100%, 40rem);
+      padding: calc(var(--rose-size) + 18px) calc(var(--rose-size) + 8px);
+      background: #fff8ee;
+      animation: arrive .45s ease both;
+    }
+    .letter::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: url("rose-border.png"), url("rose-border.png"),
+        url("rose-border.png"), url("rose-border.png");
+      background-position: top, bottom, left, right;
+      background-size: var(--rose-size) var(--rose-size);
+      background-repeat: round no-repeat, round no-repeat, no-repeat round, no-repeat round;
+    }
     .letter p { margin: 1.15rem 0; }
     .letter .recipient { margin: 0 0 13px; }
     .letter .heart { color: var(--red); font: 1.7rem/1 Georgia, serif; }
+    .opening {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      perspective: 900px;
+      background: radial-gradient(ellipse at center, #d94757, #681323 66%, #2e0812);
+    }
     .opening-heart {
-      display: inline-block;
-      color: var(--red);
-      font: clamp(5rem, 24vw, 9rem)/1 Georgia, serif;
-      text-shadow: 0 12px 30px #872e3b40;
+      display: block;
+      width: min(96vw, 91vh);
+      width: min(96vw, 91svh);
+      height: auto;
+      filter: drop-shadow(0 20px 45px #39061188);
     }
     .cover:not([hidden]) + .letter {
-      margin-top: 10px;
-      padding-top: 24px;
-      border-top: 1px solid var(--line);
+      margin-top: 24px;
     }
     @media (max-width: 480px) {
       main { padding: 30px 14px; }
@@ -192,7 +220,9 @@
       <div aria-hidden="true"><span class="heart">♥</span></div>
       <button type="button" id="close" hidden>把信收好</button>
     </section>
-    <div id="opening" hidden aria-hidden="true"><span class="opening-heart">♥</span></div>
+    <div class="opening" id="opening" hidden aria-hidden="true">
+      <img class="opening-heart" src="heart-3d.png" width="900" height="900" alt="">
+    </div>
   </main>
   <script>
     const cover = document.querySelector("#cover");
@@ -212,12 +242,12 @@
       if (!reduceMotion.matches && openingHeart.animate) {
         opening.hidden = false;
         const heartbeat = openingHeart.animate([
-          { transform: "scale(.82)", opacity: .5 },
-          { transform: "scale(1.22)", offset: .18 },
-          { transform: "scale(.96)", offset: .36 },
-          { transform: "scale(1.13)", offset: .53 },
-          { transform: "scale(1)", offset: .74 },
-          { transform: "scale(.9)", opacity: 0 },
+          { transform: "scale(.76) rotateY(-12deg)", opacity: .5 },
+          { transform: "scale(1.13) rotateY(8deg)", offset: .18 },
+          { transform: "scale(.91) rotateY(-5deg)", offset: .36 },
+          { transform: "scale(1.17) rotateY(5deg)", offset: .53 },
+          { transform: "scale(1) rotateY(0deg)", offset: .74 },
+          { transform: "scale(2.7) rotateY(0deg)", opacity: 0 },
         ], { duration: 1250, easing: "ease-in-out" });
         await heartbeat.finished.catch(() => {});
         opening.hidden = true;
