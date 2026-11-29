@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f0e6">
+  <meta name="description" content="写给蔡锦涵的一封信。">
+  <title>写给蔡锦涵的信</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f9f0e6;
+      --ink: #452621;
+      --red: #872e3b;
+      --line: #c9a69a;
+      font-family: "Songti SC", "Noto Serif SC", "SimSun", serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: var(--ink);
+      background: radial-gradient(ellipse at 50% 37%, #fff9ef, transparent 65%), var(--paper);
+    }
+    main {
+      width: min(100%, 960px);
+      min-height: min(680px, calc(100svh - 48px));
+      padding: clamp(46px, 8vw, 92px) 18px;
+      border: 1px solid var(--line);
+      outline: 1px solid #e2c9bc;
+      outline-offset: -7px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      position: relative;
+    }
+    main::before, main::after {
+      content: "✦";
+      position: absolute;
+      left: 50%;
+      translate: -50%;
+      background: var(--paper);
+      color: var(--red);
+      padding: 0 10px;
+    }
+    main::before { top: -.68em; }
+    main::after { bottom: -.58em; }
+    [hidden] { display: none !important; }
+    h1, h2 { margin: 0; font-weight: 600; letter-spacing: .035em; }
+    h1 { font-size: clamp(1.75rem, 6.5vw, 3.65rem); }
+    h2 { font-size: clamp(2.3rem, 9vw, 4.5rem); color: var(--red); }
+    p { font-size: 1.075rem; line-height: 1.95; }
+    .recipient { margin: 0 0 13px; color: var(--red); letter-spacing: .17em; }
+    .intro { margin: 13px 0 0; color: #734941; }
+    .gift {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 22px auto 24px;
+    }
+    .bouquet {
+      width: clamp(106px, 31vw, 216px);
+      height: auto;
+      margin-right: -25px;
+      position: relative;
+      z-index: 1;
+      rotate: -8deg;
+      filter: drop-shadow(0 9px 12px #732f3826);
+    }
+    .envelope {
+      width: clamp(135px, 43vw, 267px);
+      aspect-ratio: 1.56;
+      position: relative;
+      border-radius: 5px;
+      background: #c17a7d;
+      box-shadow: 0 23px 36px -15px #732f3866, inset 0 0 0 1px #a54e57;
+      rotate: -5deg;
+      transition: rotate .25s, translate .25s;
+      isolation: isolate;
+    }
+    .envelope::before, .envelope::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+    }
+    .envelope::before {
+      clip-path: polygon(0 100%, 50% 37%, 100% 100%);
+      background: linear-gradient(150deg, #dfaaa5, #b96b71);
+    }
+    .envelope::after {
+      clip-path: polygon(0 0, 100% 0, 50% 62%);
+      background: linear-gradient(145deg, #e4a39f, #b96670);
+    }
+    .seal {
+      position: absolute;
+      z-index: 1;
+      inset: 57% auto auto 50%;
+      translate: -50% -50%;
+      width: 24%;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 3px double #d98d89;
+      border-radius: 47% 53% 50% 52%;
+      background: radial-gradient(circle at 28% 24%, #bb5660, #7a2431 80%);
+      color: #ffe8d8;
+      font: clamp(1rem, 5vw, 1.75rem)/1 Georgia, serif;
+      box-shadow: 0 3px 8px #5e182958;
+    }
+    .heart {
+      display: inline-block;
+      animation: heartbeat 1.55s ease-in-out 3;
+    }
+    @keyframes heartbeat {
+      0%, 26%, 49%, 100% { transform: scale(1); }
+      14% { transform: scale(1.29); }
+      37% { transform: scale(1.18); }
+    }
+    .cover:has(button:hover) .envelope { rotate: -2deg; translate: 0 -4px; }
+    button {
+      font: inherit;
+      font-size: 1rem;
+      line-height: 1.5;
+      border-radius: 999px;
+      border: 1px solid var(--red);
+      padding: 11px 25px;
+      background: var(--red);
+      color: #fff8ef;
+      cursor: pointer;
+    }
+    button:hover { background: #6e2230; }
+    button:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+    .letter { max-width: 34rem; animation: arrive .45s ease both; }
+    .letter p { margin: 1.15rem 0; }
+    .letter .recipient { margin: 0 0 13px; }
+    .letter .heart { color: var(--red); font: 1.7rem/1 Georgia, serif; }
+    .cover:not([hidden]) + .letter {
+      margin-top: 10px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+    @media (max-width: 480px) {
+      main { padding: 30px 14px; }
+      .gift { margin: 16px auto 17px; }
+      .letter p { line-height: 1.75; }
+    }
+    .letter h2:focus { outline: none; }
+    .letter button { margin-top: .75rem; background: transparent; color: var(--red); }
+    .letter button:hover { background: #f1dfd7; }
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 480px) {
+      body { padding: 15px; }
+      main { min-height: calc(100svh - 30px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="cover" id="cover" aria-labelledby="cover-title">
+      <p class="recipient">致 蔡锦涵</p>
+      <h1 id="cover-title">有句话，想说给你听</h1>
+      <p class="intro">当面有点说不出口，就写在这里了。</p>
+      <div class="gift">
+        <img class="bouquet" src="bouquet.png" width="1254" height="1254" alt="一束用粉色纸包好的玫瑰">
+        <div class="envelope" aria-hidden="true"><span class="seal"><span class="heart">♥</span></span></div>
+      </div>
+      <button type="button" id="open" hidden>拆开这封信</button>
+    </section>
+    <section class="letter" id="letter" aria-labelledby="letter-title">
+      <p class="recipient">蔡锦涵，</p>
+      <h2 id="letter-title" tabindex="-1">我喜欢你。</h2>
+      <p>看到好笑的东西，会想发给你。<br>路过一家想去的店，也会想下次和你一起。</p>
+      <p>平时这些小事都很好开口，<br>偏偏最想说的这句话，我在心里练了好多遍。</p>
+      <p>如果你也愿意，下次见面，我们约个会吧。</p>
+      <div aria-hidden="true"><span class="heart">♥</span></div>
+      <button type="button" id="close" hidden>把信收好</button>
+    </section>
+  </main>
+  <script>
+    const cover = document.querySelector("#cover");
+    const letter = document.querySelector("#letter");
+    const openButton = document.querySelector("#open");
+    const closeButton = document.querySelector("#close");
+
+    letter.hidden = true;
+    openButton.hidden = false;
+    closeButton.hidden = false;
+
+    openButton.addEventListener("click", () => {
+      cover.hidden = true;
+      letter.hidden = false;
+      document.querySelector("#letter-title").focus();
+    });
+
+    closeButton.addEventListener("click", () => {
+      letter.hidden = true;
+      cover.hidden = false;
+      openButton.focus();
+    });
+  </script>
+</body>
+</html>
